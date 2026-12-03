@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IGS Navigator 2026</title> 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+:root{--g:#103F3D;--t:#145E59;--gold:#C9A45C;--b:#2563EB;--bg:#F5F7FA}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Inter,Manrope,system-ui,"Noto Sans Tamil","Noto Sans Devanagari",sans-serif;background:var(--bg)}
+header{background:var(--g);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;height:52px}
+header b{font-size:16px}header small{color:var(--gold)}
+#app{display:flex;height:calc(100% - 52px)}
+aside{width:360px;max-width:100%;background:#fff;overflow:auto;padding:12px;border-right:1px solid #dde}
+#mapw{flex:1;position:relative;min-width:0;min-height:0}#map{position:absolute;inset:0}
+button,select{font:inherit;min-height:44px;border-radius:8px;border:1px solid #ccd;background:#fff;padding:0 12px;cursor:pointer}
+button.p{background:var(--b);color:#fff;border-color:var(--b)}button.g{background:var(--t);color:#fff;border-color:var(--t)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.card{border:1px solid #e1e5ee;border-radius:10px;padding:10px;margin:8px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}
+.warn{background:#fffce0;border:1px solid var(--gold);padding:8px;border-radius:8px;font-size:13px}
+#steps{font-size:13px;max-height:200px;overflow:auto;padding-left:18px}
+a{color:var(--b)}h3{margin:12px 0 4px;color:var(--g)}
+
+.lbl .maplibregl-popup-content{padding:5px 24px 5px 8px;font-size:12px;line-height:1.3;border-radius:8px;box-shadow:0 1px 5px #0004}.lbl.full .maplibregl-popup-content{padding:10px 26px 10px 12px;font-size:13px}.lbl .maplibregl-popup-close-button{font-size:16px;padding:0 6px;width:22px;height:22px}
+
+header{background:linear-gradient(100deg,#0B2E2C,#145E59 50%,#1D4ED8);border-bottom:3px solid var(--gold)}
+#app{position:relative;overflow:hidden}
+aside{flex:none;background:linear-gradient(#fff,#F1F7FF);transition:width .3s ease,padding .3s ease,height .3s ease}
+body.col aside{width:0;padding:0;border:0;overflow:hidden}
+#tog{position:absolute;z-index:6;left:360px;top:14px;width:28px;height:48px;min-height:0;padding:0;border:1px solid #c9d3e3;border-left:0;border-radius:0 10px 10px 0;background:#fff;box-shadow:2px 2px 6px #0003;font-size:22px;line-height:1;color:#103F3D;transition:left .3s ease,bottom .3s ease}
+body.col #tog{left:0}#tog span{display:inline-block;transition:transform .3s}body.col #tog span{transform:rotate(180deg)}
+#tog::after{content:attr(data-tip);position:absolute;left:36px;top:50%;transform:translateY(-50%);background:#202124;color:#fff;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+#tog:hover::after,#tog:focus-visible::after{opacity:1}
+button{transition:.15s}button:hover{transform:translateY(-1px);box-shadow:0 3px 8px #0002}
+button.p{background:linear-gradient(135deg,#2563EB,#4F46E5)}button.g{background:linear-gradient(135deg,#0D9488,#145E59)}#rmall{color:#DC2626;border-color:#DC2626}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.stat{border-radius:10px;color:#fff;padding:8px 4px;text-align:center;font-size:11px}.stat b{display:block;font-size:17px}
+.stat:nth-child(1){background:linear-gradient(135deg,#2563EB,#7C3AED)}.stat:nth-child(2){background:linear-gradient(135deg,#0D9488,#16A34A)}.stat:nth-child(3){background:linear-gradient(135deg,#F97316,#DC2626)}
+#q{width:100%;min-height:40px;border:1px solid #ccd;border-radius:10px;padding:0 12px;font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chip{min-height:34px;border-radius:999px;font-size:13px;padding:0 12px}.chip.on{color:#fff;border-color:transparent}
+.card{border-left:5px solid var(--c,#e1e5ee);background:#fff;box-shadow:0 1px 4px #0001}
+.vcard{--c:#C9A45C;background:linear-gradient(135deg,#FFF8E1,#FCE8AE);border-color:#C9A45C}
+.badge{font-size:10px;font-weight:700;color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;margin-left:6px;white-space:nowrap}
+.bar{height:6px;border-radius:4px;background:#e8edf5;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;border-radius:4px}
+#fab{position:absolute;right:10px;bottom:96px;z-index:4;background:linear-gradient(135deg,#C9A45C,#E08A1E);color:#fff;border:0;border-radius:999px;font-weight:700;box-shadow:0 3px 10px #0005}
+.lbl.vl .maplibregl-popup-content{padding:6px 10px;background:linear-gradient(135deg,#FFF9E6,#FBE7A6);border:2px solid #C9A45C}.lbl.vl.full .maplibregl-popup-content{padding:10px 12px}
+@media(max-width:760px){#app{flex-direction:column-reverse}aside{width:100%;height:46%;border-right:0;border-top:1px solid #dde}
+ body.col aside{height:0;width:100%}
+ #tog{left:50%;top:auto;bottom:46%;transform:translateX(-50%);width:68px;height:26px;border:1px solid #c9d3e3;border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -2px 6px #0003}
+ body.col #tog{left:50%;bottom:0}#tog span{transform:rotate(-90deg)}body.col #tog span{transform:rotate(90deg)}
+ #tog::after{left:50%;top:auto;bottom:34px;transform:translateX(-50%)}header div small{display:none}}
+.lbl .maplibregl-popup-content{padding:5px 8px;pointer-events:none}.lbl.full .maplibregl-popup-content{padding:10px 12px;pointer-events:auto}.lbl .maplibregl-popup-tip{display:none}</style></head><body>
+<header><div><b>IGS Navigator 2026</b> <small>Explore. Navigate. Connect.</small></div><small>28–30 Dec 2026 · University of Madras</small></header>
+<div id="app"><aside>
+<div class="warn"><b>Venue coordinates supplied by the project owner.</b> The exact hall/gate is not yet confirmed by the organizers. Use <i>Set venue</i> to move the pin once confirmed.</div>
+<div class="stats" id="stats"></div><h3>Navigate</h3>
+<div class="row"><button class="g" id="gps">Start GPS</button><button id="stopgps">Stop GPS</button><button id="follow">Follow: off</button></div>
+<div id="gpsinfo" style="font-size:13px">GPS off. Location is requested only when you tap Start.</div>
+<div class="row"><button class="g" id="fit">⤢ Fit all</button><button class="g" id="gov">🎓 Go to venue</button></div><div class="row"><button class="p" id="d1">Stay → Venue</button><button id="d2">Venue → Stay</button></div>
+<div class="row"><select id="from" style="flex:1" aria-label="From"></select></div><div class="row"><select id="to" style="flex:1" aria-label="To"></select></div>
+<div class="row"><button class="p" id="go">Show Routes</button><button id="allr">Show all routes</button><button id="setv">Set venue</button></div>
+<div class="row"><button class="g" id="play">▶ Animate route</button><button class="g" id="playall">▶ Animate all</button><button id="rmall">✕ Remove all</button></div>
+<div id="sum" class="card" style="display:none"></div><ol id="steps"></ol>
+<div class="row" id="alts"></div>
+<div class="row"><a id="gmaps" target="_blank" rel="noopener"></a></div>
+<h3>Accommodation routes</h3><input id="q" type="search" placeholder="Search stays…" aria-label="Search stays"><div class="chips" id="chips"></div><div class="row"><button id="s1">Sort: distance</button><button id="s2">Sort: time</button></div>
+<div id="list"></div>
+<h3>Conference</h3>
+<div style="font-size:13px">Chair: Prof. N. Sivagnanam · Convenor: Prof. R. Jaganathan · Org. Secretary: Dr. S. Sanjeevi Prasad<br>
+<a href="mailto:igscentenary2026@gmail.com">igscentenary2026@gmail.com</a></div>
+<p style="font-size:12px;color:#556">Routes: OSRM public demo server (driving profile only; no live traffic; not for heavy production use). Map © OpenStreetMap contributors, OpenFreeMap. Not a safety-certified navigator.</p>
+<p style="font-size:11px;color:#8a93a3;font-weight:400;text-align:center;margin:14px 0 4px">Developed by Prahallad Barman and Jimi Basumatary, M.Tech</p></aside><button id="tog" data-tip="Collapse side panel" aria-label="Collapse side panel" aria-expanded="true"><span>‹</span></button><div id="mapw"><div id="map"></div><button id="fab">🎓 Venue</button></div></div>
+<script>
+const ACC=[{"id": "ACC001", "name": "Government Guest House, Chindatripet", "lat": 13.0759359864, "lon": 80.2723534233, "kind": "guest", "color": "#2563EB", "supplied_km": 2.181, "straight_km": 1.646, "category": "accommodation", "address": "Government Guest House, Chepauk–Chindatripet area, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-02", "role": "Accommodation destination"}, {"id": "ACC002", "name": "Taramani Hostel, University of Madras", "lat": 12.9799391862, "lon": 80.2481933881, "kind": "hostel", "color": "#7C3AED", "supplied_km": 12.792, "straight_km": 10.238, "category": "accommodation", "address": "University of Madras Taramani Campus / Hostel, Taramani, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-02", "role": "Accommodation destination"}, {"id": "ACC003", "name": "Chepauk Hostel, University of Madras", "lat": 13.0535925202, "lon": 80.2811245563, "kind": "hostel", "color": "#0D9488", "supplied_km": 1.298, "straight_km": 1.34, "category": "accommodation", "address": "University of Madras Chepauk Campus Hostel, Chepauk, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-02", "role": "Accommodation destination"}, {"id": "ACC004", "name": "Youth Hostel, Adyar", "lat": 12.9961024544, "lon": 80.2544267013, "kind": "hostel", "color": "#F97316", "supplied_km": 9.49, "straight_km": 8.318, "category": "accommodation", "address": "Youth Hostel, Indira Nagar, Adyar, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-02", "role": "Accommodation destination"}, {"id": "ACC005", "name": "Anna University Guest House", "lat": 13.0107811389, "lon": 80.2353178986, "kind": "guest", "color": "#16A34A", "supplied_km": 11.225, "straight_km": 7.989, "category": "accommodation", "address": "Anna University, Guindy, Chennai, Tamil Nadu, India (Guest House)", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-02", "role": "Accommodation destination"}, {"id": "ACC006", "name": "State Guest House, Chepauk", "lat": 13.065387824, "lon": 80.2782444734, "kind": "guest", "color": "#D946AE", "supplied_km": 0.614, "straight_km": 0.528, "category": "accommodation", "address": "State Guest House, Chepauk, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-02", "role": "Accommodation destination"}, {"id": "ACC007", "name": "Regional Meteorological Centre(IMD), Chennai", "lat": 13.06852501, "lon": 80.24707429, "kind": "office", "color": "#0EA5E9", "supplied_km": 6.502, "straight_km": 3.919, "category": "destination", "address": "Regional Meteorological Centre(IMD), Chennai, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-03", "role": "Accommodation destination"}, {"id": "ACC008", "name": "State Council of Education Research and Training", "lat": 13.06771336, "lon": 80.25122625, "kind": "office", "color": "#CA8A04", "supplied_km": 4.201, "straight_km": 3.464, "category": "destination", "address": "State Council of Education Research and Training, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-03", "role": "Accommodation destination"}, {"id": "ACC009", "name": "Queen Mary's College Hostel", "lat": 13.04346827, "lon": 80.27805778, "kind": "hostel", "color": "#DC2626", "supplied_km": 2.604, "straight_km": 2.509, "category": "destination", "address": "Queen Mary's College Hostel, Chennai, Tamil Nadu, India", "contact": "", "source": "Project owner table (EPSG:4326)", "verification": "supplied; not field-verified", "updated": "2026-12-03", "role": "Accommodation destination"}].map(p=>({properties:p}));
+let VENUE={lon:80.2831208794,lat:13.0654898814,verified:false};
+const VNAME="University of Madras, Chepauk Campus",VTAG="IGS CENTENARY CONFERENCE - 2026 Venue",KL={guest:"Guest house",hostel:"Hostel",office:"Office"},KC={all:"#C9A45C",guest:"#2563EB",hostel:"#7C3AED",office:"#0EA5E9"};let FK="all",FQ="";
+const OSRM="https://router.project-osrm.org/route/v1/driving/";
+const $=id=>document.getElementById(id);
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:[VENUE.lon,VENUE.lat],zoom:11.5});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),"top-right");
+map.addControl(new maplibregl.ScaleControl(),"bottom-left");
+map.addControl(new maplibregl.FullscreenControl(),"top-right");
+let DIR="to",accM=[],venueM,userM,watchId=null,follow=false,pickVenue=false,last=null,cache={},ctrl;
+const fmtD=m=>m>=1000?(m/1000).toFixed(1)+" km":Math.round(m)+" m";
+const fmtT=s=>s>=3600?Math.floor(s/3600)+" h "+Math.round(s%3600/60)+" min":Math.max(1,Math.round(s/60))+" min";
+const gdir=(o,d,mode="driving")=>"https://www.google.com/maps/dir/?api=1"+(o?"&origin="+encodeURIComponent(o.lat+","+o.lon):"")+"&destination="+encodeURIComponent(d.lat+","+d.lon)+"&travelmode="+mode;
+const od=o=>DIR==="to"?[o,VENUE]:[VENUE,o];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON={office:'<path d="M4 21V5l8-2v18M12 8h8v13M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',venue:'<path d="M3 10l9-5 9 5-9 5-9-5zM7 13v4c0 1.5 9 1.5 10 0v-4M21 10v6"/>',guest:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',hostel:'<path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5M7 11.5a1.5 1.5 0 110 .01"/>'};
+function pin(c,kind,size){size=size||34;const e=document.createElement("div");e.setAttribute("role","img");e.style.cssText=`width:${size}px;height:${size}px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 2px 6px #0007;display:flex;align-items:center;justify-content:center`;
+ e.innerHTML=`<svg viewBox="0 0 24 24" width="${size*.55}" height="${size*.55}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[kind]}</svg>`;return e}
+function info(p){return `${p.conf?'<div style="color:#103F3D;font-weight:700;font-size:13px;letter-spacing:.3px;border-bottom:2px solid #C9A45C;padding:0 18px 4px 0;margin-bottom:6px">IGS CENTENARY CONFERENCE - 2026 Venue</div>':""}<b>${esc(p.name)}</b>${p.address?"<br><small>"+esc(p.address)+"</small>":""}<br>${p.lat.toFixed(6)}, ${p.lon.toFixed(6)}${p.supplied_km!=null?"<br>Supplied distance: "+p.supplied_km+" km":""}<br><a target=_blank rel=noopener href="${gdir(null,p)}">Navigate (Google Maps)</a> · <a target=_blank rel=noopener href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}">Open</a>`}
+function popup(p,o){return new maplibregl.Popup({offset:14}).setHTML(info(p))}
+function drawVenue(){venueM&&venueM.remove();const e=pin("#C9A45C","venue",44);e.setAttribute("aria-label","Conference venue");
+ venueM=new maplibregl.Marker({element:e}).setLngLat([VENUE.lon,VENUE.lat]).addTo(map)}
+ACC.forEach(a=>{const p=a.properties;accM.push(a.m=new maplibregl.Marker({element:(()=>{const x=pin(p.color,p.kind);x.setAttribute("aria-label",p.name);return x})()}).setLngLat([p.lon,p.lat]).addTo(map))});
+const OPTS='<option value="venue">Venue – University of Madras, Chepauk Campus (IGS 2026)</option><option value="gps">My GPS location</option>'+ACC.map(a=>`<option value="${a.properties.id}">${esc(a.properties.name)}</option>`).join("");
+$("from").innerHTML=OPTS;$("to").innerHTML=OPTS;$("from").value="ACC001";$("to").value="venue";
+void '<option value="gps">My GPS location</option>'+ACC.map(a=>`<option value="${a.properties.id}">${esc(a.properties.name)}</option>`).join("");
+function addLine(id,coords,color,w,op){if(map.getLayer(id))map.removeLayer(id);if(map.getSource(id))map.removeSource(id);
+ map.addSource(id,{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:coords}}});
+ map.addLayer({id,type:"line",source:id,layout:{"line-cap":"round","line-join":"round"},paint:{"line-color":color,"line-width":w,"line-opacity":op}})}
+function addGap(id,c,color){map.addSource(id,{type:"geojson",data:{type:"Feature",geometry:{type:"LineString",coordinates:c}}});map.addLayer({id,type:"line",source:id,paint:{"line-color":color,"line-width":4,"line-dasharray":[1,1.5]}})}
+function gaps(pre,j,o,d,color){addGap(pre+"gapA",[[o.lon,o.lat],j.waypoints[0].location],color);addGap(pre+"gapB",[j.waypoints[1].location,[d.lon,d.lat]],color)}
+function full(j,r,o,d){return[[o.lon,o.lat],j.waypoints[0].location,...r.geometry.coordinates,j.waypoints[1].location,[d.lon,d.lat]]}
+function clear(prefix){(map.getStyle().layers||[]).filter(l=>l.id.startsWith(prefix)).forEach(l=>{map.removeLayer(l.id);map.removeSource(l.id)})}
+async function osrm(o,d,alts){const k=[o.lon,o.lat,d.lon,d.lat,alts].join();if(cache[k])return cache[k];
+ let err;for(let i=0;i<3;i++){try{ctrl&&ctrl.abort();ctrl=new AbortController();
+  const r=await fetch(`${OSRM}${o.lon},${o.lat};${d.lon},${d.lat}?overview=full&geometries=geojson&steps=true&alternatives=${alts}`,{signal:ctrl.signal});
+  const j=await r.json();if(j.code!=="Ok")throw new Error(j.code||"routing failed");j.ts=new Date().toLocaleString();return cache[k]=j}
+  catch(e){if(e.name==="AbortError")return null;err=e;await new Promise(r=>setTimeout(r,500*2**i))}}throw err}
+function pt(v){if(v==="venue")return{lon:VENUE.lon,lat:VENUE.lat};if(v==="gps"){if(!last){alert("Start GPS first (tap Start GPS).");return null}return{lon:last.lon,lat:last.lat}}const a=ACC.find(x=>x.properties.id===v).properties;return{lon:a.lon,lat:a.lat}}
+let cur=null,sel=0;
+async function route(){stopAnims();if($("from").value===$("to").value){alert("Choose two different places.");return}const o=pt($("from").value),d=pt($("to").value);if(!o||!d)return;clear("alt");clear("all");$("sum").style.display="block";$("sum").textContent="Calculating…";
+ try{const j=await osrm(o,d,"true");if(!j)return;cur={j,o,d};sel=0;show()}catch(e){$("sum").textContent="Routing unavailable: "+e.message+". Use the Google Maps link."}}
+function show(){const{j,o,d}=cur;clear("alt");gaps("alt",j,o,d,"#2563EB");
+ j.routes.forEach((r,i)=>{if(i!==sel)addLine("alt"+i,r.geometry.coordinates,"#9AA3B2",5,.8)});
+ addLine("alt"+sel,j.routes[sel].geometry.coordinates,"#2563EB",7,1);
+ const r=j.routes[sel];$("sum").innerHTML=`<b>${fmtD(r.distance)}</b> · ${fmtT(r.duration)} (driving, no live traffic)<br><small>Provider: OSRM demo · calculated ${j.ts}${VENUE.verified?"":" · venue hall/gate unconfirmed"}</small>`;
+ $("steps").innerHTML=r.legs[0].steps.filter(s=>s.maneuver).map(s=>`<li>${esc((s.maneuver.type==="depart"?"Head ":s.maneuver.type==="arrive"?"Arrive ":(s.maneuver.modifier?"Turn "+s.maneuver.modifier:s.maneuver.type))+(s.name?" on "+s.name:""))} <small>(${fmtD(s.distance)})</small></li>`).join("");
+ $("alts").innerHTML=j.routes.map((x,i)=>`<button class="${i===sel?"p":""}" data-i="${i}">Route ${i+1}: ${fmtD(x.distance)}, ${fmtT(x.duration)}</button>`).join("");
+ $("alts").querySelectorAll("button").forEach(b=>b.onclick=()=>{stopAnims();sel=+b.dataset.i;show()});
+ const g=$("gmaps");g.href=gdir(o,d);g.textContent="Navigate with Google Maps";
+ const b=new maplibregl.LngLatBounds();r.geometry.coordinates.forEach(c=>b.extend(c));map.fitBounds(b,{padding:60})}
+let rows=[];
+async function allRoutes(){stopAnims();clear("alt");clear("all");$("list").textContent="Calculating…";rows=[];
+ for(const a of ACC){const p=a.properties;try{const[a1,a2]=od(p);const j=await osrm(a1,a2,"false");const r=j.routes[0];
+  rows.push({p,d:r.distance,t:r.duration,vis:true,ts:j.ts,coords:full(j,r,a1,a2)});gaps("all"+p.id,j,a1,a2,p.color);addLine("all"+p.id,r.geometry.coordinates,p.color,5,.9)}
+  catch(e){rows.push({p,err:e.message})}}renderList()}
+function venueCard(){return`<div class="card vcard"><span class="dot" style="background:#C9A45C"></span><b>${VNAME}</b><span class="badge" style="background:#C9A45C">VENUE</span><br><small style="color:#7a5a12;font-weight:700">(${VTAG})</small><br><small>${VENUE.lat.toFixed(6)}, ${VENUE.lon.toFixed(6)}</small><br><a target=_blank rel=noopener href="${gdir(null,VENUE)}">Google Maps</a> · <a href="#" data-f="venue">Zoom to</a></div>`}
+function okp(p){return(FK==="all"||p.kind===FK)&&(!FQ||(p.name+" "+p.address).toLowerCase().includes(FQ))}
+function bindZoom(){$("list").querySelectorAll("a[data-f]").forEach(x=>x.onclick=e=>{e.preventDefault();const id=x.dataset.f,p=id==="venue"?VENUE:ACC.find(a=>a.properties.id===id).properties;map.flyTo({center:[p.lon,p.lat],zoom:15});if(innerWidth<=760)setCol(true)})}
+function renderList(){const mx=Math.max(1,...rows.map(r=>r.d||0));$("list").innerHTML=venueCard()+rows.map((r,i)=>!okp(r.p)?"":`<div class="card" style="--c:${r.p.color}"><span class="dot" style="background:${r.p.color}"></span><b>${esc(r.p.name)}</b><span class="badge" style="background:${r.p.color}">${KL[r.p.kind]}</span><br>
+ ${r.err?"Route unavailable: "+esc(r.err):`<b style="color:${r.p.color}">${fmtD(r.d)}</b> · ${fmtT(r.t)} driving<div class="bar"><i style="width:${Math.max(4,r.d/mx*100)}%;background:${r.p.color}"></i></div>`}<small>Supplied distance: ${r.p.supplied_km} km${r.d&&r.d/1000<r.p.supplied_km*0.9?" (differs from OSRM)":""}</small><br>
+ <label><input type=checkbox data-i="${i}" ${r.vis?"checked":""} ${r.err?"disabled":""}> Show route</label>
+ <a target=_blank rel=noopener href="${gdir(...od(r.p))}">Google Maps</a> · <a href="#" data-f="${r.p.id}">Zoom to</a></div>`).join("");
+ $("list").querySelectorAll("input").forEach(c=>c.onchange=()=>{const r=rows[+c.dataset.i];r.vis=c.checked;["","gapA","gapB"].forEach(x=>map.setLayoutProperty("all"+r.p.id+x,"visibility",c.checked?"visible":"none"))});bindZoom()}
+const sortRows=k=>{rows.sort((a,b)=>(a[k]??1e12)-(b[k]??1e12));renderList()};
+$("s1").onclick=()=>{if(rows.length)sortRows("d");else{ACC.sort((a,b)=>a.properties.supplied_km-b.properties.supplied_km);renderDest()}};$("s2").onclick=async()=>{if(!rows.length)await allRoutes();sortRows("t")};
+$("from").onchange=$("to").onchange=stopAnims;$("go").onclick=route;$("allr").onclick=allRoutes;
+$("setv").onclick=()=>{pickVenue=true;$("setv").textContent="Click map…"};
+map.on("click",e=>{if(!pickVenue)return;pickVenue=false;$("setv").textContent="Set venue";
+ VENUE={lon:e.lngLat.lng,lat:e.lngLat.lat,verified:false};drawVenue();resetLabels();rows=[];renderDest();clear("all")});
+// GPS (user-initiated only; nothing stored or transmitted)
+function gpsErr(e){$("gpsinfo").textContent={1:"Permission denied. Enable location for this site in browser settings.",2:"Location unavailable.",3:"Location request timed out."}[e.code]||"GPS error."}
+$("gps").onclick=()=>{if(!navigator.geolocation)return gpsErr({});if(watchId!==null)return;
+ $("gpsinfo").textContent="Waiting for GPS…";
+ watchId=navigator.geolocation.watchPosition(p=>{const c=p.coords;last={lon:c.longitude,lat:c.latitude};
+  if(!userM){const e=document.createElement("div");e.style.cssText="width:16px;height:16px;border-radius:50%;background:#2563EB;border:3px solid #fff;box-shadow:0 0 0 2px #2563EB55";userM=new maplibregl.Marker({element:e}).setLngLat([last.lon,last.lat]).addTo(map);map.flyTo({center:[last.lon,last.lat],zoom:15})}
+  else userM.setLngLat([last.lon,last.lat]);
+  if(follow)map.easeTo({center:[last.lon,last.lat]});
+  $("gpsinfo").innerHTML=`${last.lat.toFixed(6)}, ${last.lon.toFixed(6)}<br>Accuracy ±${Math.round(c.accuracy)} m${c.accuracy>100?" <b>(low accuracy)</b>":""}${c.heading!=null&&!isNaN(c.heading)?" · Heading "+Math.round(c.heading)+"°":""}${c.speed!=null?" · "+(c.speed*3.6).toFixed(0)+" km/h":""}<br>Updated ${new Date(p.timestamp).toLocaleTimeString()}`},
+  gpsErr,{enableHighAccuracy:true,maximumAge:5000,timeout:20000})};
+$("stopgps").onclick=()=>{if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;last=null;userM&&userM.remove();userM=null;$("gpsinfo").textContent="GPS stopped."};
+$("follow").onclick=()=>{follow=!follow;$("follow").textContent="Follow: "+(follow?"on":"off")};
+map.on("load",drawVenue);
+
+function setDir(d){DIR=d;if(d==="to"){$("to").value="venue";if($("from").value==="venue")$("from").value="ACC001"}else{$("from").value="venue";if($("to").value==="venue")$("to").value="ACC001"}$("d1").className=d==="to"?"p":"";$("d2").className=d==="from"?"p":"";clear("alt");clear("all");stopAnims();cur=null;rows=[];renderDest();$("sum").style.display="none";$("steps").innerHTML="";$("alts").innerHTML=""}
+$("d1").onclick=()=>setDir("to");$("d2").onclick=()=>setDir("from");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let anims=[];
+function hav(a,b){const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2;return 12742000*Math.asin(Math.sqrt(x))}
+function brg(a,b){const r=Math.PI/180,y=Math.sin((b[0]-a[0])*r)*Math.cos(b[1]*r),x=Math.cos(a[1]*r)*Math.sin(b[1]*r)-Math.sin(a[1]*r)*Math.cos(b[1]*r)*Math.cos((b[0]-a[0])*r);return(Math.atan2(y,x)/r+360)%360}
+function stopAnims(){anims.forEach(a=>{cancelAnimationFrame(a.raf);a.m.remove()});anims=[];clear("trail")}
+function fade(a){const el=a.m.getElement();el.style.transition="opacity 0.8s ease";el.style.opacity="0";setTimeout(()=>{a.m.remove()},900)}
+function animate(coords,color,ms,id){const cum=[0];for(let i=1;i<coords.length;i++)cum.push(cum[i-1]+hav(coords[i-1],coords[i]));const L=cum[cum.length-1];
+ const e=document.createElement("div");e.setAttribute("aria-hidden","true");e.style.cssText="width:32px;height:66px;filter:drop-shadow(0 4px 5px #0009)";
+ const gid="cg"+String(id).replace(/\W/g,"");
+ e.innerHTML=`<svg viewBox="0 0 32 66" width="32" height="66"><defs><linearGradient id="${gid}b" x1="0" x2="1"><stop offset="0" stop-color="${color}" stop-opacity=".78"/><stop offset=".35" stop-color="${color}"/><stop offset=".65" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".72"/></linearGradient><linearGradient id="${gid}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c7"/><stop offset="1" stop-color="#2b3744"/></linearGradient></defs>
+<rect x="1" y="12" width="5" height="12" rx="2.2" fill="#111"/><rect x="26" y="12" width="5" height="12" rx="2.2" fill="#111"/><rect x="1" y="43" width="5" height="12" rx="2.2" fill="#111"/><rect x="26" y="43" width="5" height="12" rx="2.2" fill="#111"/>
+<path d="M7 62C5 62 4 60 4 57V13C4 5 9 1 16 1s12 4 12 12v44c0 3-1 5-3 5z" fill="url(#${gid}b)" stroke="#0b1220" stroke-opacity=".55" stroke-width=".8"/>
+<path d="M8 17C8 14 11 12.5 16 12.5S24 14 24 17L22.5 23H9.5z" fill="url(#${gid}g)" stroke="#0b1220" stroke-opacity=".5" stroke-width=".6"/>
+<rect x="9" y="25" width="14" height="19" rx="3.5" fill="${color}" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><rect x="11" y="28" width="10" height="13" rx="2.5" fill="#fff" fill-opacity=".16"/>
+<path d="M9.5 46H22.5L24 52C21 54 11 54 8 52z" fill="url(#${gid}g)" stroke="#0b1220" stroke-opacity=".5" stroke-width=".6"/>
+<rect x="0" y="19" width="4" height="3.2" rx="1.4" fill="${color}" stroke="#0b1220" stroke-opacity=".5" stroke-width=".5"/><rect x="28" y="19" width="4" height="3.2" rx="1.4" fill="${color}" stroke="#0b1220" stroke-opacity=".5" stroke-width=".5"/>
+<path d="M7 5.5q2-1.8 5-1.8l-.6 2.6q-2.5 0-4.4-.8z" fill="#fff8d6"/><path d="M25 5.5q-2-1.8-5-1.8l.6 2.6q2.5 0 4.4-.8z" fill="#fff8d6"/>
+<rect x="7" y="59.4" width="6.5" height="2.2" rx="1" fill="#ef2b2b"/><rect x="18.5" y="59.4" width="6.5" height="2.2" rx="1" fill="#ef2b2b"/></svg>`;
+ const m=new maplibregl.Marker({element:e,rotationAlignment:"map"}).setLngLat(coords[0]).addTo(map);const a={m};anims.push(a);
+ if(reduce){m.remove();return}
+ let t0=null,k=1;const step=ts=>{t0=t0??ts;const f=Math.min(1,(ts-t0)/ms),ef=f*f*(3-2*f),d=ef*L;while(k<cum.length-1&&cum[k]<d)k++;
+  const s=(d-cum[k-1])/((cum[k]-cum[k-1])||1),p=[coords[k-1][0]+(coords[k][0]-coords[k-1][0])*s,coords[k-1][1]+(coords[k][1]-coords[k-1][1])*s];
+  m.setLngLat(p);m.setRotation(brg(coords[k-1],coords[k]));const n=coords.length,part=coords.slice(1,Math.min(k,n-1)).concat(k>=n-1?[]:[p]);if(part.length<2){if(f<1)a.raf=requestAnimationFrame(step);else fade(a);return}
+  if(map.getSource("trail"+id))map.getSource("trail"+id).setData({type:"Feature",geometry:{type:"LineString",coordinates:part}});else addLine("trail"+id,part,color,9,.95);
+  if(f<1)a.raf=requestAnimationFrame(step);else fade(a)};a.raf=requestAnimationFrame(step)}
+$("play").onclick=()=>{if(!cur){alert("Calculate a route first.");return}stopAnims();animate(full(cur.j,cur.j.routes[sel],cur.o,cur.d),"#2563EB",24000,"0")};
+$("playall").onclick=()=>{const ok=rows.filter(r=>r.coords&&r.vis);if(!ok.length){alert("Tap All accommodations first.");return}stopAnims();
+ const mx=Math.max(...ok.map(r=>r.d));const b=new maplibregl.LngLatBounds();ok.forEach(r=>r.coords.forEach(c=>b.extend(c)));map.fitBounds(b,{padding:50});
+ ok.forEach(r=>animate(r.coords,r.p.color,Math.max(9000,30000*r.d/mx),r.p.id))};
+
+function renderDest(){const mx=Math.max(...ACC.map(a=>a.properties.supplied_km));$("list").innerHTML=venueCard()+'<small>All destinations (tap "Show all routes" to calculate road routes)</small>'+ACC.filter(a=>okp(a.properties)).map(a=>{const p=a.properties;return`<div class="card" style="--c:${p.color}"><span class="dot" style="background:${p.color}"></span><b>${esc(p.name)}</b><span class="badge" style="background:${p.color}">${KL[p.kind]}</span><br><small>Supplied distance: <b style="color:${p.color}">${p.supplied_km} km</b></small><div class="bar"><i style="width:${Math.max(4,p.supplied_km/mx*100)}%;background:${p.color}"></i></div><a target=_blank rel=noopener href="${gdir(...od(p))}">Google Maps</a> · <a href="#" data-f="${p.id}">Zoom to</a></div>`}).join("");bindZoom();ACC.forEach(a=>{a.m.getElement().style.display=okp(a.properties)?"":"none"})}
+$("rmall").onclick=()=>{stopAnims();clear("alt");clear("all");clear("trail");cur=null;rows=[];$("sum").style.display="none";$("steps").innerHTML="";$("alts").innerHTML="";$("gmaps").textContent="";renderDest()};
+renderDest();
+
+// Labels: venue is always shown; stays appear by zoom level and free screen space (nearest first)
+const LBL_Z=14.5,labels={},closed=new Set();let quiet=false,mode=null;
+const VINFO=()=>({conf:true,name:VNAME,lat:VENUE.lat,lon:VENUE.lon});
+const MZ=document.createElement("div");MZ.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden";map.getContainer().appendChild(MZ);const szc={};
+function meas(html,f,mw){const k=f+"|"+mw+"|"+html;if(szc[k])return szc[k];MZ.innerHTML=`<div class="maplibregl-popup-content" style="padding:${f?"10px 12px":"5px 8px"};width:max-content;max-width:${mw}px;position:static"><div>${html}</div></div>`;const r=MZ.firstChild.getBoundingClientRect();return szc[k]={w:Math.ceil(r.width)+2,h:Math.ceil(r.height)+2}}
+function lblItems(full){const sh=t=>t.split(",")[0];
+ return[{id:"venue",lon:VENUE.lon,lat:VENUE.lat,prio:0,vs:[...(full?[{k:"f",f:1,html:info(VINFO())}]:[]),{k:"n",html:`<b>${VNAME}</b><br><small>${VTAG}</small>`},{k:"s",html:`<b>${VNAME}</b>`}]}].concat(ACC.filter(a=>okp(a.properties)).map(a=>{const p=a.properties;return{id:p.id,lon:p.lon,lat:p.lat,prio:p.supplied_km,vs:[...(full?[{k:"f",f:1,html:info(p)}]:[]),{k:"n",html:`<b>${esc(p.name)}</b>`},{k:"s",html:`<b>${esc(sh(p.name))}</b>`}]}}))}
+function routeObs(W,H){const L=[];if(cur)L.push(full(cur.j,cur.j.routes[sel],cur.o,cur.d));rows.forEach(r=>{if(r.coords&&r.vis)L.push(r.coords)});const out=[];
+ L.forEach(c=>{let p=null;c.forEach(q=>{const s=map.project(q);if(p&&!((p.x<-20&&s.x<-20)||(p.y<-20&&s.y<-20)||(p.x>W+20&&s.x>W+20)||(p.y>H+20&&s.y>H+20))){const n=Math.min(400,Math.ceil(Math.hypot(s.x-p.x,s.y-p.y)/10));for(let i=1;i<=n;i++){const x=p.x+(s.x-p.x)*i/n,y=p.y+(s.y-p.y)*i/n;if(x>-10&&y>-10&&x<W+10&&y<H+10)out.push({x:x-4,y:y-4,w:8,h:8})}}p=s})});return out}
+const BO={left:[24,0],right:[-24,0],top:[0,24],bottom:[0,-24],"top-left":[14,20],"top-right":[-14,20],"bottom-left":[14,-20],"bottom-right":[-14,-20]},BD={left:[1,0],right:[-1,0],top:[0,1],bottom:[0,-1],"top-left":[.7,.7],"top-right":[-.7,.7],"bottom-left":[.7,-.7],"bottom-right":[-.7,-.7]};
+function placeR(a,s,o,w,h){const x=s.x+o[0],y=s.y+o[1],t={left:[x,y-h/2],right:[x-w,y-h/2],top:[x-w/2,y],bottom:[x-w/2,y-h],"top-left":[x,y],"top-right":[x-w,y],"bottom-left":[x,y-h],"bottom-right":[x-w,y-h]}[a];return{x:t[0],y:t[1],w,h}}
+function clearLabels(){quiet=true;Object.values(labels).forEach(l=>l.remove());quiet=false;for(const k in labels)delete labels[k]}
+function syncLabels(){const full=map.getZoom()>=LBL_Z,m=full?"full":"value";if(m!==mode){clearLabels();mode=m}
+ const cv=map.getCanvas(),W=cv.clientWidth,H=cv.clientHeight,mw=Math.min(full?270:240,Math.floor(W*.8));
+ const its=lblItems(full).sort((a,b)=>a.prio-b.prio),hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ const ov=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+ its.forEach(it=>{it.s=map.project([it.lon,it.lat]);it.pr={x:it.s.x-20,y:it.s.y-20,w:40,h:40}});
+ const obs=routeObs(W,H),taken=[],want={};
+ its.forEach(it=>{const s=it.s;if(s.x<-30||s.y<-30||s.x>W+30||s.y>H+30)return;
+  const L=s.x<W/2,pref=L?"left":"right",ord=[pref,"bottom","top",L?"right":"left",L?"bottom-left":"bottom-right",L?"top-left":"top-right",L?"bottom-right":"bottom-left",L?"top-right":"top-left"];
+  const V=it.vs,att=[];V.forEach((v,i)=>att.push([i,0],[i,28]));att.push([V.length-1,60],[V.length-1,100]);
+  let ok=null,best=null,bs=1e18;
+  for(const[vi,e]of att){const v=V[vi],z=meas(v.html,!!v.f,mw);
+   for(const a of ord){const o=BO[a].map((n,k)=>n+BD[a][k]*e),r=placeR(a,s,o,z.w,z.h);
+    if(r.x<0||r.y<0||r.x+r.w>W||r.y+r.h>H)continue;
+    const others=its.filter(q=>q!==it).map(q=>q.pr).concat(taken),sc=others.reduce((t,q)=>t+ov(r,q),0)+obs.reduce((t,q)=>t+ov(r,q),0);
+    if(sc===0){ok={v,a,o,r};break}if(sc<bs){bs=sc;best={v,a,o,r}}}
+   if(ok)break}
+  const c=ok||best;if(c){taken.push(c.r);want[it.id]=c}});
+ Object.keys(labels).forEach(id=>{const w=want[id];if(!w||labels[id]._key!==w.v.k+w.a+w.o.join()){quiet=true;labels[id].remove();quiet=false;delete labels[id]}});
+ Object.keys(want).forEach(id=>{if(labels[id])return;const{v,a,o}=want[id],it=its.find(x=>x.id===id);
+  const l=new maplibregl.Popup({closeOnClick:false,closeButton:false,className:v.f?"lbl full":"lbl",anchor:a,offset:o,maxWidth:mw+"px"}).setLngLat([it.lon,it.lat]).setHTML(v.html).addTo(map);
+  l._key=v.k+a+o.join();labels[id]=l})}
+function resetLabels(){clearLabels();closed.clear();mode=null;syncLabels()}
+map.on("idle",syncLabels);
+map.on("zoomend",syncLabels);map.on("moveend",syncLabels);map.on("resize",syncLabels);map.on("load",syncLabels);
+
+// Collapsible side panel (arrow on the edge; bottom sheet on phones)
+function setCol(c){document.body.classList.toggle("col",c);const t=$("tog"),x=c?"Expand side panel":"Collapse side panel";t.dataset.tip=x;t.setAttribute("aria-label",x);t.setAttribute("aria-expanded",String(!c))}
+$("tog").onclick=()=>setCol(!document.body.classList.contains("col"));
+new ResizeObserver(()=>map.resize()).observe($("mapw"));
+$("fab").onclick=$("gov").onclick=()=>{map.flyTo({center:[VENUE.lon,VENUE.lat],zoom:16});if(innerWidth<=760)setCol(false)};
+$("fit").onclick=()=>{const b=new maplibregl.LngLatBounds([VENUE.lon,VENUE.lat],[VENUE.lon,VENUE.lat]);ACC.forEach(a=>b.extend([a.properties.lon,a.properties.lat]));map.fitBounds(b,{padding:60})};
+// Stats, search and filter chips
+const km=ACC.map(a=>a.properties.supplied_km);$("stats").innerHTML=`<div class="stat"><b>${ACC.length}</b>places</div><div class="stat"><b>${Math.min(...km)} km</b>nearest</div><div class="stat"><b>${Math.max(...km)} km</b>farthest</div>`;
+function drawChips(){$("chips").innerHTML=["all",...Object.keys(KL)].map(k=>`<button class="chip ${FK===k?"on":""}" style="${FK===k?"background:"+KC[k]:"border-color:"+KC[k]+";color:"+KC[k]}" data-k="${k}">${k==="all"?"All":KL[k]} (${k==="all"?ACC.length:ACC.filter(a=>a.properties.kind===k).length})</button>`).join("");
+ $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{FK=b.dataset.k;applyFilter()})}
+function applyFilter(){drawChips();rows.length?renderList():renderDest();syncLabels()}
+$("q").oninput=e=>{FQ=e.target.value.trim().toLowerCase();applyFilter()};drawChips();
+</script></body></html>

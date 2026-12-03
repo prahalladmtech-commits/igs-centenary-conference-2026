@@ -1,0 +1,24 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2831208794,
+     13.0654898814
+    ]
+   },
+   "properties": {
+    "id": "MAIN",
+    "name": "University of Madras, Chepauk — Main Venue",
+    "lat": 13.0654898814,
+    "lon": 80.2831208794,
+    "source": "Project owner table",
+    "verification": "coordinates supplied; hall/gate not confirmed by organizers",
+    "updated": "2026-12-02"
+   }
+  }
+ ]
+}

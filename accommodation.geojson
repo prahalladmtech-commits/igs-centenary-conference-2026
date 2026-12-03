@@ -1,0 +1,248 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2723534233,
+     13.0759359864
+    ]
+   },
+   "properties": {
+    "id": "ACC001",
+    "name": "Government Guest House, Chindatripet",
+    "lat": 13.0759359864,
+    "lon": 80.2723534233,
+    "kind": "guest",
+    "color": "#2563EB",
+    "supplied_km": 2.181,
+    "straight_km": 1.646,
+    "category": "accommodation",
+    "address": "Government Guest House, Chepauk–Chindatripet area, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-02",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2481933881,
+     12.9799391862
+    ]
+   },
+   "properties": {
+    "id": "ACC002",
+    "name": "Taramani Hostel, University of Madras",
+    "lat": 12.9799391862,
+    "lon": 80.2481933881,
+    "kind": "hostel",
+    "color": "#7C3AED",
+    "supplied_km": 12.792,
+    "straight_km": 10.238,
+    "category": "accommodation",
+    "address": "University of Madras Taramani Campus / Hostel, Taramani, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-02",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2811245563,
+     13.0535925202
+    ]
+   },
+   "properties": {
+    "id": "ACC003",
+    "name": "Chepauk Hostel, University of Madras",
+    "lat": 13.0535925202,
+    "lon": 80.2811245563,
+    "kind": "hostel",
+    "color": "#0D9488",
+    "supplied_km": 1.298,
+    "straight_km": 1.34,
+    "category": "accommodation",
+    "address": "University of Madras Chepauk Campus Hostel, Chepauk, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-02",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2544267013,
+     12.9961024544
+    ]
+   },
+   "properties": {
+    "id": "ACC004",
+    "name": "Youth Hostel, Adyar",
+    "lat": 12.9961024544,
+    "lon": 80.2544267013,
+    "kind": "hostel",
+    "color": "#F97316",
+    "supplied_km": 9.49,
+    "straight_km": 8.318,
+    "category": "accommodation",
+    "address": "Youth Hostel, Indira Nagar, Adyar, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-02",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2353178986,
+     13.0107811389
+    ]
+   },
+   "properties": {
+    "id": "ACC005",
+    "name": "Anna University Guest House",
+    "lat": 13.0107811389,
+    "lon": 80.2353178986,
+    "kind": "guest",
+    "color": "#16A34A",
+    "supplied_km": 11.225,
+    "straight_km": 7.989,
+    "category": "accommodation",
+    "address": "Anna University, Guindy, Chennai, Tamil Nadu, India (Guest House)",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-02",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.2782444734,
+     13.065387824
+    ]
+   },
+   "properties": {
+    "id": "ACC006",
+    "name": "State Guest House, Chepauk",
+    "lat": 13.065387824,
+    "lon": 80.2782444734,
+    "kind": "guest",
+    "color": "#D946AE",
+    "supplied_km": 0.614,
+    "straight_km": 0.528,
+    "category": "accommodation",
+    "address": "State Guest House, Chepauk, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-02",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.24707429,
+     13.06852501
+    ]
+   },
+   "properties": {
+    "id": "ACC007",
+    "name": "Regional Meteorological Centre(IMD), Chennai",
+    "lat": 13.06852501,
+    "lon": 80.24707429,
+    "kind": "office",
+    "color": "#0EA5E9",
+    "supplied_km": 6.502,
+    "straight_km": 3.919,
+    "category": "destination",
+    "address": "Regional Meteorological Centre(IMD), Chennai, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-03",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.25122625,
+     13.06771336
+    ]
+   },
+   "properties": {
+    "id": "ACC008",
+    "name": "State Council of Education Research and Training",
+    "lat": 13.06771336,
+    "lon": 80.25122625,
+    "kind": "office",
+    "color": "#CA8A04",
+    "supplied_km": 4.201,
+    "straight_km": 3.464,
+    "category": "destination",
+    "address": "State Council of Education Research and Training, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-03",
+    "role": "Accommodation destination"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.27805778,
+     13.04346827
+    ]
+   },
+   "properties": {
+    "id": "ACC009",
+    "name": "Queen Mary's College Hostel",
+    "lat": 13.04346827,
+    "lon": 80.27805778,
+    "kind": "hostel",
+    "color": "#DC2626",
+    "supplied_km": 2.604,
+    "straight_km": 2.509,
+    "category": "destination",
+    "address": "Queen Mary's College Hostel, Chennai, Tamil Nadu, India",
+    "contact": "",
+    "source": "Project owner table (EPSG:4326)",
+    "verification": "supplied; not field-verified",
+    "updated": "2026-12-03",
+    "role": "Accommodation destination"
+   }
+  }
+ ]
+}
